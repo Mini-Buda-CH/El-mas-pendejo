@@ -35,14 +35,6 @@ si un celular se recarga, recupera a su jugador.
 Primera hoja con encabezados `Pregunta | Respuesta | Categoría`. La categoría es opcional y se muestra en el tablero.
 Las preguntas salen al azar sin repetirse; si se acaban, se rebarajan y el panel avisa.
 
-## Publicar en GitHub Pages
-Los celulares necesitan abrir la página desde una URL, así que conviene publicarla:
-1. Si el repo es privado, hazlo público o usa una cuenta con GitHub Pro.
-2. **Settings → Pages → Build and deployment → Deploy from a branch**, rama `main`, carpeta `/ (root)`.
-3. Abre `https://<usuario>.github.io/<repo>/` en la compu del conductor.
-
-Requiere internet: el servidor público de PeerJS sólo presenta a los dispositivos; después los datos van directo entre ellos.
-
 ## Ejecutar en local (Windows, PowerShell)
 ```powershell
 py -m http.server 8000
