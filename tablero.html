@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pantalla de público, El rival más pendejo</title>
+    <meta
+      name="description"
+      content="Pantalla de público de El rival más pendejo para el proyector."
+    />
+    <link rel="icon" href="assets/img/logo-blanco.png" />
+    <link rel="stylesheet" href="src/comun/base.css" />
+    <link rel="stylesheet" href="src/tablero/tablero.css" />
+  </head>
+  <body class="tablero">
+    <div id="velo" class="velo" role="button" tabindex="0">
+      <span>Haz clic aquí para activar el sonido y la pantalla completa</span>
+    </div>
+    <header>
+      <img src="assets/img/logo-blanco.png" alt="" width="56" height="56" />
+      <h1>El rival más pendejo</h1>
+      <div id="bolsa" class="bolsa-total"></div>
+    </header>
+    <main id="vista" aria-live="polite"></main>
+    <div id="destello" class="destello" aria-live="assertive" hidden></div>
+    <script src="vendor/qrcode.js"></script>
+    <script src="src/nucleo/frases.js"></script>
+    <script src="src/nucleo/juego.js"></script>
+    <script src="src/tablero/sonido.js"></script>
+    <script src="src/tablero/tablero.js"></script>
+  </body>
+</html>

@@ -1,0 +1,268 @@
+/* Panel del conductor */
+.panel {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.barra img {
+  width: 48px;
+  height: 48px;
+}
+
+.barra h1 {
+  font-size: clamp(26px, 4vw, 44px);
+  margin: 0;
+  flex: 1;
+}
+
+.errores {
+  color: var(--naranja);
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.sala {
+  display: grid;
+  grid-template-columns: 1fr minmax(160px, 240px);
+  gap: 24px;
+  align-items: start;
+}
+
+.lista-jug {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  gap: 4px;
+}
+
+.lista-jug li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blanco);
+}
+
+.punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.punto.on {
+  background: var(--verde);
+}
+
+.punto.off {
+  background: var(--rojo);
+}
+
+.punto.manual {
+  border: 2px solid var(--greyple);
+}
+
+.estado-con {
+  font-size: 13px;
+  color: var(--greyple);
+}
+
+#form-agregar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+.rejilla .caja {
+  margin: 0;
+}
+
+.turno {
+  font-size: 20px;
+  color: var(--niebla);
+  margin: 0 0 12px;
+}
+
+.turno strong {
+  color: var(--blanco);
+  font-family: var(--titulo);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: 28px;
+}
+
+.pregunta {
+  font: 500 clamp(20px, 2.4vw, 28px) / 1.35 var(--texto);
+  color: var(--blanco);
+  margin: 0 0 16px;
+}
+
+.respuesta {
+  font: 900 clamp(26px, 3vw, 40px) / 1.1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--verde);
+  margin: 0 0 16px;
+}
+
+.respuesta span {
+  display: block;
+  font: 700 12px/1 var(--texto);
+  letter-spacing: 0.12em;
+  color: var(--greyple);
+  margin-bottom: 8px;
+}
+
+.acciones button {
+  flex: 1 1 160px;
+  min-height: 64px;
+  font-size: 18px;
+}
+
+.cadena-mini {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 4px;
+}
+
+.cadena-mini li {
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  font-variant-numeric: tabular-nums;
+}
+
+.cadena-mini li.subido {
+  border-color: transparent;
+  background: var(--blurple-tenue);
+  color: var(--blanco);
+}
+
+.cadena-mini li.actual {
+  background: var(--blurple);
+  border-color: var(--blurple);
+  color: var(--blanco);
+  font-weight: 700;
+}
+
+.stats {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats caption {
+  text-align: left;
+  font-size: 12px;
+  color: var(--greyple);
+  padding-bottom: 8px;
+}
+
+.stats th,
+.stats td {
+  text-align: left;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.stats td {
+  color: var(--blanco);
+}
+
+.insignia {
+  display: inline-block;
+  font: 700 10px/1 var(--texto);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding: 4px;
+  border-radius: 8px;
+  margin-left: 4px;
+}
+
+.insignia.fuerte {
+  background: var(--verde);
+  color: var(--cosmos);
+}
+
+.insignia.debil {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.votantes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.votantes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--blanco);
+}
+
+.votantes .ok {
+  color: var(--verde);
+}
+
+.votos {
+  font-size: 20px;
+  color: var(--niebla);
+}
+
+.votos strong {
+  color: var(--blanco);
+}
+
+.frase-adios {
+  font: 900 clamp(28px, 4vw, 48px) / 1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--rojo-claro);
+  margin: 8px 0 24px;
+}
+
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--greyple);
+}
+
+.atajos kbd {
+  margin: 0 4px 0 0;
+}
+
+/* Pantallas angostas */
+@media (max-width: 860px) {
+  .rejilla,
+  .sala {
+    grid-template-columns: 1fr;
+  }
+  .sala .qr {
+    max-width: 240px;
+  }
+}

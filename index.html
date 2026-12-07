@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel del conductor, El rival más pendejo</title>
+    <meta
+      name="description"
+      content="Panel del conductor de El rival más pendejo, el juego de preguntas donde los jugadores se votan entre sí."
+    />
+    <link rel="icon" href="assets/img/logo-blanco.png" />
+    <link rel="stylesheet" href="src/comun/base.css" />
+    <link rel="stylesheet" href="src/panel/panel.css" />
+  </head>
+  <body class="panel">
+    <header class="barra">
+      <img src="assets/img/logo-blanco.png" alt="" width="48" height="48" />
+      <h1>El rival más pendejo</h1>
+      <span id="red-estado" class="pill" role="status"></span>
+    </header>
+
+    <section id="config">
+      <div class="caja">
+        <h2>1. Preguntas</h2>
+        <div class="fila">
+          <button id="subir" class="primario">Subir hoja de preguntas (.xlsx)</button>
+          <input id="archivo" type="file" accept=".xlsx,.xls" hidden />
+          <button id="plantilla" class="secundario">Descargar plantilla</button>
+        </div>
+        <p id="banco-info"></p>
+        <ul id="banco-errores" class="errores"></ul>
+      </div>
+      <div class="caja sala">
+        <div>
+          <h2>2. Jugadores</h2>
+          <p>
+            Escaneen el código o entren a la liga y escriban el código de sala. De 2 a 10 jugadores.
+          </p>
+          <div class="fila">
+            <p class="codigo-sala" id="codigo" aria-label="Código de sala"></p>
+            <button id="nueva-sala" class="secundario">Sala nueva</button>
+          </div>
+          <p><a id="enlace" target="_blank" rel="noopener"></a></p>
+          <ul id="lista-jug" class="lista-jug"></ul>
+          <form id="form-agregar" class="fila">
+            <label for="nombre-manual" class="sr">Agregar jugador sin celular</label>
+            <input
+              id="nombre-manual"
+              maxlength="20"
+              placeholder="Agregar jugador sin celular"
+              autocomplete="off"
+            />
+            <button type="submit">Agregar</button>
+          </form>
+        </div>
+        <div id="qr" class="qr" aria-hidden="true"></div>
+      </div>
+      <div class="caja">
+        <div class="fila">
+          <button id="iniciar" class="primario">Empezar partida</button>
+          <button class="abrir-tablero">Abrir tablero (proyector)</button>
+        </div>
+        <p id="config-error" class="aviso" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="juego" hidden>
+      <div class="fila">
+        <button class="abrir-tablero">Abrir tablero (proyector)</button>
+        <button id="deshacer">Deshacer (Z)</button>
+        <button id="terminar" class="peligro">Terminar partida</button>
+      </div>
+      <div class="rejilla">
+        <div class="caja" id="principal" aria-live="polite"></div>
+        <aside class="caja" id="lateral"></aside>
+      </div>
+      <ul class="atajos" aria-label="Teclas">
+        <li>
+          <kbd>C</kbd>
+          correcto
+        </li>
+        <li>
+          <kbd>X</kbd>
+          incorrecto
+        </li>
+        <li>
+          <kbd>B</kbd>
+          banco
+        </li>
+        <li>
+          <kbd>Espacio</kbd>
+          arrancar o pausar
+        </li>
+        <li>
+          <kbd>V</kbd>
+          revelar voto
+        </li>
+        <li>
+          <kbd>N</kbd>
+          siguiente ronda
+        </li>
+        <li>
+          <kbd>Z</kbd>
+          deshacer
+        </li>
+      </ul>
+    </section>
+
+    <script src="vendor/xlsx.full.min.js"></script>
+    <script src="vendor/peerjs.min.js"></script>
+    <script src="vendor/qrcode.js"></script>
+    <script src="src/nucleo/frases.js"></script>
+    <script src="src/nucleo/juego.js"></script>
+    <script src="src/red/red.js"></script>
+    <script src="src/panel/panel.js"></script>
+  </body>
+</html>
