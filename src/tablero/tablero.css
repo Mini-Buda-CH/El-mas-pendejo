@@ -1,0 +1,403 @@
+/* Pantalla de público */
+.tablero {
+  height: 100vh;
+  padding: 3vh 3vw;
+  overflow: hidden;
+}
+
+#vista {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Texto del tablero sin pisar los tamaños de otras clases */
+:where(.tablero) p {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(18px, 2.6vh, 36px);
+}
+
+:where(.tablero) .titular {
+  font-size: clamp(28px, 6vh, 80px);
+}
+
+:where(.tablero) .gigante {
+  font-size: clamp(48px, 13vh, 180px);
+}
+
+:where(.tablero) .etiqueta {
+  font-size: clamp(16px, 2.4vh, 32px);
+}
+
+/* Sala */
+.sala {
+  display: grid;
+  grid-template-columns: minmax(220px, 40vh) 1fr;
+  gap: 5vw;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.tablero .codigo-sala {
+  font: 900 clamp(64px, 16vh, 180px) / 1 var(--titulo);
+  letter-spacing: 0.12em;
+  color: var(--blanco);
+  margin: 0 0 2vh;
+}
+
+.frase-grande {
+  font: 500 clamp(22px, 3.4vh, 44px) / 1.3 var(--texto);
+  color: var(--blanco);
+}
+
+/* Pastillas rellenas con los nombres */
+.tablero .chips {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.mensaje .chips {
+  justify-content: center;
+}
+
+.tablero .chips li {
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blurple-tenue);
+  color: var(--blanco);
+  font: 700 clamp(18px, 2.6vh, 32px) / 1.2 var(--titulo);
+}
+
+.tablero .chips li.listo {
+  color: var(--verde);
+}
+
+.tablero .chips li.vacio {
+  background: transparent;
+  border: 2px dashed var(--borde);
+}
+
+/* Ronda */
+.escena {
+  display: grid;
+  grid-template-columns: minmax(220px, 20vw) 1fr;
+  gap: 3vw;
+  width: 100%;
+  height: 100%;
+}
+
+.cadena {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-rows: repeat(9, 1fr);
+  gap: 0.8vh;
+}
+
+.cadena li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radio-boton);
+  border: 2px solid var(--borde);
+  font: 900 clamp(16px, 3.2vh, 40px) / 1 var(--titulo);
+  color: var(--niebla);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.cadena li.subido {
+  background: var(--blurple-tenue);
+  border-color: transparent;
+  color: var(--blanco);
+}
+
+.cadena li.actual {
+  background: var(--blurple);
+  border-color: var(--blurple);
+  color: var(--blanco);
+}
+
+.cadena li.banco-ronda {
+  flex-direction: column;
+  gap: 4px;
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.cadena li.banco-ronda span {
+  font: 700 clamp(12px, 1.6vh, 20px) / 1 var(--texto);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.centro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.cabecera .etiqueta {
+  font-size: clamp(18px, 3vh, 36px);
+  margin: 0;
+}
+
+.tablero .reloj {
+  font-size: clamp(40px, 11vh, 140px);
+  margin: 0;
+}
+
+.pregunta {
+  font: 700 clamp(26px, 5.5vh, 68px) / 1.2 var(--texto);
+  color: var(--blanco);
+  text-wrap: balance;
+  margin: 0;
+}
+
+.cuerpo .etiqueta {
+  margin: 0 0 2vh;
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding-right: 72px;
+  color: var(--niebla);
+}
+
+.pie strong {
+  font: 900 1.4em / 1 var(--titulo);
+  color: var(--verde);
+}
+
+/* Final */
+.escena-final {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+
+.marcador {
+  display: grid;
+  gap: 1.5vh;
+}
+
+.fila-final {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  padding: 1.5vh 24px;
+  border-radius: var(--radio-panel);
+  border: 2px solid transparent;
+}
+
+.fila-final.activa {
+  border-color: var(--blurple);
+}
+
+.fila-final .nombre {
+  font: 900 clamp(24px, 6vh, 80px) / 1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--blanco);
+  min-width: 30%;
+}
+
+.bolitas {
+  display: flex;
+  gap: 1.2vw;
+}
+
+.bolitas i {
+  width: clamp(28px, 7vh, 88px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--borde);
+  display: grid;
+  place-items: center;
+  font: 900 clamp(16px, 4vh, 48px) / 1 var(--titulo);
+  font-style: normal;
+  color: var(--cosmos);
+}
+
+.bolitas i.ok {
+  background: var(--verde);
+  border-color: var(--verde);
+}
+
+.bolitas i.no {
+  background: var(--rojo);
+  border-color: var(--rojo);
+  color: var(--blanco);
+}
+
+/* Mensajes */
+.mensaje {
+  text-align: center;
+  max-width: 1400px;
+}
+
+.mensaje .marcador {
+  justify-content: center;
+  margin-top: 3vh;
+}
+
+.mensaje.adios .titular {
+  margin: 0 0 0.3em;
+}
+
+/* Espacio para el acento de ADIÓS */
+.mensaje.adios .rojo {
+  padding-top: 0.2em;
+}
+
+.voto-grande {
+  font: 900 clamp(28px, 8vh, 110px) / 1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--niebla);
+}
+
+.voto-grande strong {
+  color: var(--rojo-claro);
+}
+
+.conteo {
+  list-style: none;
+  padding: 0;
+  margin: 4vh auto;
+  display: grid;
+  gap: 1.5vh;
+  max-width: 900px;
+}
+
+.conteo li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font: 900 clamp(22px, 5vh, 64px) / 1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+.conteo strong {
+  color: var(--rojo-claro);
+  letter-spacing: 0.1em;
+}
+
+.duelo {
+  font: 900 clamp(36px, 12vh, 160px) / 1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+.duelo span {
+  color: var(--blurple-claro);
+  font-size: 0.5em;
+}
+
+/* Aviso corto en la parte de abajo, sin tapar la pregunta */
+.destello {
+  position: fixed;
+  left: calc(3vw + max(220px, 20vw) + 3vw);
+  right: calc(3vw + 72px);
+  bottom: 3vh;
+  max-height: 16vh;
+  text-align: center;
+  padding: 1.5vh 2vw;
+  border-radius: var(--radio-panel);
+  background: var(--chrome);
+  border: 3px solid var(--blurple);
+  animation: entra 0.25s ease-out;
+}
+
+.destello.acierto,
+.destello.banco,
+.destello.meta {
+  border-color: var(--verde);
+}
+
+.destello.error,
+.destello.tiempo {
+  border-color: var(--rojo);
+}
+
+.destello .titular {
+  font-size: clamp(24px, 4.5vh, 60px);
+  margin-bottom: 0.5vh;
+}
+
+.destello p:last-child {
+  margin: 0;
+  color: var(--blanco);
+}
+
+/* Animación del aviso */
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* Velo para activar el sonido */
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--velo);
+  cursor: pointer;
+}
+
+.velo span {
+  font: 900 clamp(22px, 3vw, 40px) / 1.1 var(--titulo);
+  text-transform: uppercase;
+  color: var(--blanco);
+  max-width: 22ch;
+  text-align: center;
+}
+
+/* Firma del creador */
+.firma {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 48px;
+  height: 48px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Pantallas angostas */
+@media (max-width: 860px) {
+  .sala,
+  .escena {
+    grid-template-columns: 1fr;
+  }
+
+  .tablero {
+    height: auto;
+    overflow: auto;
+  }
+
+  .destello {
+    left: 3vw;
+  }
+}
