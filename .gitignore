@@ -1,0 +1,9 @@
+# Archivos generados por Python
+__pycache__/
+
+# Carpetas de trabajo de las skills de diseño
+.hallmark/
+.taste-skill/
+
+# Dependencias locales
+node_modules/

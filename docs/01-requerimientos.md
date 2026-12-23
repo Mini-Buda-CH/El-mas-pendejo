@@ -22,7 +22,7 @@ Nombre, textos y diseño son propios.
 - La pantalla de público muestra la pregunta y la categoría, pero no la respuesta.
 - Las estadísticas de más fuerte y más pendejo sólo las ve el conductor.
 - Los votos se revelan uno por uno en la pantalla de público.
-- Tono y las frases están en `src/nucleo/frases.js`.
+- Tono sarcástico y con groserías. Las frases están en `src/nucleo/frases.js`.
 - La partida se guarda sola y los celulares se reconectan solos.
 - El código de sala sólo cambia con el botón **Sala nueva**.
 - Un celular es un solo jugador y nadie entra a media partida.
@@ -67,3 +67,4 @@ Nombre, textos y diseño son propios.
 - Encabezados `Pregunta`, `Respuesta` y `Categoría`. La categoría es opcional.
 - Las preguntas salen al azar y sin repetirse.
 - Si se acaban, se vuelven a barajar y el panel avisa.
+- Hay un ejemplo en `tests/e2e/preguntas-ejemplo.xlsx`.
